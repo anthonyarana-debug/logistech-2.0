@@ -1,0 +1,142 @@
+[
+  {
+    "route": "/app",
+    "width": 1440,
+    "heading": "Global operations",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/companies",
+    "width": 1440,
+    "heading": "Companies",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/branches",
+    "width": 1440,
+    "heading": "Branches",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/products",
+    "width": 1440,
+    "heading": "Products",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/users",
+    "width": 1440,
+    "heading": "Users",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/categorias",
+    "width": 1440,
+    "heading": "Classify to care.",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/cajas",
+    "width": 1440,
+    "heading": "Every box has an identity.",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/identify",
+    "width": 1440,
+    "heading": "Identify a box",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/receptions",
+    "width": 1440,
+    "heading": "Receptions",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/history",
+    "width": 1440,
+    "heading": "History",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app",
+    "width": 390,
+    "heading": "Global operations",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/companies",
+    "width": 390,
+    "heading": "Companies",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/branches",
+    "width": 390,
+    "heading": "Branches",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/products",
+    "width": 390,
+    "heading": "Products",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/users",
+    "width": 390,
+    "heading": "Users",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/categorias",
+    "width": 390,
+    "heading": "Classify to care.",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/cajas",
+    "width": 390,
+    "heading": "Every box has an identity.",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/identify",
+    "width": 390,
+    "heading": "Identify a box",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/receptions",
+    "width": 390,
+    "heading": "Receptions",
+    "overflow": false,
+    "errors": 0
+  },
+  {
+    "route": "/app/history",
+    "width": 390,
+    "heading": "History",
+    "overflow": false,
+    "errors": 0
+  }
+]

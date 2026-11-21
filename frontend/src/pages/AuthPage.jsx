@@ -4,6 +4,8 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 import { register } from '../services/api.js'
 import { Button, ErrorState, FormField, Icon, Logo, PasswordField } from '../components/ui.jsx'
+import carton from '../assets/trace-carton.webp'
+import './auth-brand.css'
 
 export default function AuthPage({ signup = false }) {
   const auth = useAuth(),
@@ -37,25 +39,15 @@ export default function AuthPage({ signup = false }) {
     }
   }
   return (
-    <main className="auth-layout">
+    <main className="auth-layout auth-trace">
       <aside className="auth-brand">
         <Link to="/" aria-label={t("back_to_home")}>
           <Logo />
         </Link>
         <div>
-          <p className="eyebrow">{t("identify_organize_control")}</p>
-          <h2>{t("the_right")}<br />{t("information")}<br />
-            <em>{t("in_your_hands")}</em>
-          </h2>
-          <div className="tracking-lines" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-          <p>{t("an_identity_for_every_box")}<br />{t("a_workspace_for_every_company")}</p>
+          <p className="eyebrow">Warehouse traceability</p>
+          <h2>Keep every handoff <em>in sight.</em></h2>
+          <figure><img src={carton} alt="" /><figcaption>LogisTech / Warehouse operations</figcaption></figure>
         </div>
         <p className="auth-brand-footer">{t("logistech_logistics_platform")}</p>
       </aside>
@@ -139,7 +131,7 @@ export default function AuthPage({ signup = false }) {
             <p>{t("protected_session_information_access_depends_on_your_role")}</p>
           </div>
         </div>
-        <p className="auth-footnote">{t("logistech_2_0_cloud_solutions_development")}</p>
+        <p className="auth-footnote">LogisTech 2.0</p>
       </section>
     </main>
   )

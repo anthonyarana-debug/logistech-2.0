@@ -867,11 +867,12 @@ code,
   padding: 24px 30px;
   border-right: 1px solid var(--line);
 }
-.overview-strip > div:first-child {
-  padding-left: 0;
-}
+.overview-strip > div:nth-child(3n),
 .overview-strip > div:last-child {
   border-right: 0;
+}
+.overview-strip > div:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
 }
 .overview-strip .mono {
   font-size: 11px;

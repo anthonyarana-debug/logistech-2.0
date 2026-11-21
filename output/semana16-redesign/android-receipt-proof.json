@@ -1,0 +1,10 @@
+{
+  "box": "a0f3fc4d-255f-4117-ba0b-9c3c9a94d081",
+  "internal_id": "CJ-4D70E2DD552D4D95816BBF5973255114",
+  "branch": "Callao · Equipamiento y embalaje",
+  "receipt": "75493288-d01a-41fa-9583-85918371ff99",
+  "event": "cfee57d4-53ff-4620-81ac-31906db6a28a",
+  "outcome": "RECEIVED",
+  "web_history_verified": true,
+  "environment": "isolated local PostgreSQL"
+}

@@ -4,7 +4,7 @@ from apps.accounts.operations import UserViewSet
 from apps.boxes.identification import BoxIdentificationViewSet, IdentificationView
 from apps.boxes.views import BoxEventViewSet, BoxViewSet, ReceiptViewSet
 from apps.catalog.views import CategoryViewSet, ProductViewSet
-from apps.core.overview import OverviewView
+from apps.core.overview import ActivityOverviewView, OverviewView
 from apps.core.references import ReferenceView
 from apps.core.views import health, live
 from apps.organizations.views import BranchViewSet, CompanyViewSet
@@ -56,6 +56,7 @@ for resource, view in [
         path(f"api/v1/{resource}/<uuid:pk>/", view.as_view(methods)),
     ]
 urlpatterns.append(path("api/v1/overview/", OverviewView.as_view()))
+urlpatterns.append(path("api/v1/overview/activity/", ActivityOverviewView.as_view()))
 urlpatterns += [
     path("api/v1/identification/resolve/", IdentificationView.as_view()),
     path("api/v1/boxes/<uuid:pk>/qr/", BoxIdentificationViewSet.as_view({"get": "qr"})),

@@ -43,6 +43,7 @@ Base `/api/v1/`; Bearer JWT, CSRF en auth con cookies, errores humanos en inglé
 | `products/`, `products/{id}/` | GET/POST; GET/PUT/PATCH/DELETE | Lectura asignados; escritura SUPERADMIN/COMPANY_ADMIN | company, category, status, search (name/sku/description) |
 | `users/`, `users/{id}/` | GET/POST; GET/PUT/PATCH; DELETE 405 | SUPERADMIN y COMPANY_ADMIN según reglas siguientes | company, branch, role, is_active=true/false, search (email/nombres) |
 | `overview/` | GET | Cuenta con acceso empresarial o SUPERADMIN | company opcional |
+| `overview/activity/` | GET | SUPERADMIN global | `company` y `branch` opcionales |
 
 Los filtros desconocidos/repetidos, UUID/choices inválidos o filtros en detalle producen 400; búsqueda de 1–100 caracteres. company ajena produce 403 para no globales; detalle ajeno 404. branch/category ajenos no amplían el queryset: listas vacías o referencia de escritura 400 sin revelar recursos. Sin empresa o empresa inactiva: 403. Anónimo: 401; exceso: 429; error inesperado: 500 genérico.
 
@@ -53,6 +54,8 @@ Cuenta: `{email,first_name,last_name,role,company,branch,is_active,password}`. S
 branch es nullable, debe pertenecer a company y estar activa para nuevas asignaciones. Se puede conservar una asignación inactiva al desactivar una cuenta. No puede asignarse a una empresa inactiva ni cambiar a sucursal inactiva. No representa un permiso de inventario restringido por sucursal: se conserva el ámbito empresarial F3.
 
 overview devuelve recuentos actuales de branches/products/categories/boxes; users solo para administradores; companies solo global. Sin company global cuenta todas las empresas. No expone stock, series temporales ni movimientos. Identidad `/auth/me/` añade branch `{id,name}` o null sin modificar campos previos.
+
+`overview/activity/` devuelve un corte con `as_of` en ISO 8601 y `time_zone` de Lima. Incluye cajas por estado, recepciones por día en los últimos siete días calendario, las ocho sucursales con más recepciones en ese periodo y los seis eventos más recientes. La consulta aplica los mismos filtros a cada agregación y excluye los datos de lote o credenciales del actor. Un parámetro desconocido, duplicado, UUID inválido o sucursal que no pertenece a la empresa seleccionada obtiene HTTP 400. Una cuenta sin privilegios globales recibe HTTP 403. La respuesta usa `Cache-Control: no-store`.
 
 Evidencias y limitaciones: [INFORME_FASE_6](INFORME_FASE_6.md). Las secciones F2–F5 siguientes conservan contratos y resultados históricos, no sustituyen esta ampliación.
 

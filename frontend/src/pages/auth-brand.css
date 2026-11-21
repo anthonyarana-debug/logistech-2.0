@@ -1,0 +1,12 @@
+.auth-trace .auth-brand { background: #0b1918; color: #f4f1e5; }
+.auth-trace .auth-brand .brand svg { color: #c5f278; }
+.auth-trace .auth-brand h2 { font: 600 clamp(3rem,7vw,7rem)/.84 "Barlow Condensed","IBM Plex Sans",sans-serif; max-width: 9ch; margin: 12px 0 20px; color: #f4f1e5; }
+.auth-trace .auth-brand h2 em { color: #c5f278; font-style: normal; }
+.auth-trace .auth-brand figure { width: min(100%,490px); margin: 0; padding: 0; }
+.auth-trace .auth-brand figure img { display: block; width: 100%; aspect-ratio: 2.45; object-fit: cover; object-position: 55% 54%; border: 1px solid #456052; }
+.auth-trace .auth-brand figcaption { margin-top: 6px; font: .69rem/1.4 "IBM Plex Mono",monospace; color: #bcc9bc; }
+.auth-trace .auth-content { background: #f4f1e5; }
+.auth-trace .auth-form-wrap h1 { font-family: "Barlow Condensed","IBM Plex Sans",sans-serif; font-size: clamp(3.2rem,6vw,5.3rem); line-height: .87; }
+@media (max-width: 760px) {
+  .auth-trace .auth-brand figure { display: none; }
+}

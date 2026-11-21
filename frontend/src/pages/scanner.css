@@ -1,0 +1,16 @@
+.scanner-panel { min-width: 0; }
+.scanner-panel header { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.scanner-panel header > span { font: .72rem/1.25 "IBM Plex Mono", monospace; color: #4d675b; }
+.scanner-viewport { position: relative; isolation: isolate; width: 100%; aspect-ratio: 16/9; min-height: 185px; overflow: hidden; margin: 10px 0; background: radial-gradient(ellipse, #213b34, #0b1918 76%); color: #f4f1e5; }
+.scanner-viewport video { width: 100%; height: 100%; object-fit: cover; }
+.scanner-reticle { position: absolute; inset: 12% 24% 19%; display: grid; place-items: center; background: linear-gradient(#c5f278,#c5f278) left top/22px 2px,linear-gradient(#c5f278,#c5f278) left top/2px 22px,linear-gradient(#c5f278,#c5f278) right top/22px 2px,linear-gradient(#c5f278,#c5f278) right top/2px 22px,linear-gradient(#c5f278,#c5f278) left bottom/22px 2px,linear-gradient(#c5f278,#c5f278) left bottom/2px 22px,linear-gradient(#c5f278,#c5f278) right bottom/22px 2px,linear-gradient(#c5f278,#c5f278) right bottom/2px 22px; background-repeat: no-repeat; pointer-events: none; }
+.scanner-reticle svg { color: #c5f278; width: 34px; height: 34px; }
+.scanner-viewport p { position: absolute; inset: auto 6px 5px; text-align: center; margin: 0; padding: 3px; background: #0b1918d9; color: inherit; font: .69rem/1.3 "IBM Plex Mono", monospace; }
+.scanner-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.scanner-tools p, .scanner-message { color: #415c50; margin: 0; font-size: .79rem; }
+.scanner-message { margin-top: 9px; }
+.scanner-line { position: absolute; top: 12%; width: 90%; height: 2px; background: #c5f278; box-shadow: 0 0 14px #c5f278; opacity: 0; }
+@keyframes scanner-sweep { to { top: 85%; opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .scanner-live .scanner-line { opacity: .9; animation: scanner-sweep 1s ease-in-out both; }
+}

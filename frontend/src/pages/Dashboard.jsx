@@ -13,8 +13,17 @@ import {
 } from '../components/ui.jsx'
 import { useRemote } from '../hooks/useRemote.js'
 import { dashboardKey } from '../services/operations.js'
+import ActivityDashboard from './ActivityDashboard.jsx'
 
 export default function Dashboard() {
+  const auth = useAuth()
+  const tenant = useTenant()
+  return auth.user.role === 'SUPERADMIN'
+    ? <ActivityDashboard tenant={tenant} key={tenant.company} />
+    : <CompanyDashboard />
+}
+
+function CompanyDashboard() {
   const auth = useAuth(),
     tenant = useTenant()
   const boxes = useRemote('/boxes/', { company: tenant.company, page_size: 5, order: 'newest' }),

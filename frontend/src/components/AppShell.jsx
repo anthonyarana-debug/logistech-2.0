@@ -151,7 +151,6 @@ export default function AppShell() {
           </main>
           <footer className="app-footer">
             <span>{t("logistech_2_0_control_sheet")}</span>
-            <span>{t("tecsup_academic_project")}</span>
           </footer>
         </div>
       </div>

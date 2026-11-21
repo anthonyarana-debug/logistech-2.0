@@ -5,6 +5,8 @@ La [puesta al día de Semana 16](docs/SEMANA_16_ESTADO.md) reúne las pruebas de
 en AWS, el cierre de la ventana de carga, la comparación local de CPU y el estado
 de recuperación, CI y Android.
 
+La vista previa de Industrial Precision se describe en la [guía del rediseño](docs/REDISENO_SEMANA_16.md). Incluye la demo del hero, el panel global, el visor de cámara y el cliente Android de operaciones.
+
 ## F7 — antecedentes de la preparación AWS y el ensayo HTTPS local
 
 El ensayo inicial preparó **https://logistech.stackpe.online** para DNS en Porkbun,

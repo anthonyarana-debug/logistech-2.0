@@ -15,8 +15,11 @@
     "test:unit": "node --test unit/*.test.js"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
     "@fontsource/ibm-plex-sans": "5.3.0",
+    "gsap": "3.15.1",
+    "jsqr": "1.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "7.18.4"
