@@ -2,12 +2,10 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { Link } from 'react-router-dom'
 import { Icon, Logo } from '../components/ui.jsx'
-import carton from '../assets/terminal-callao.webp'
-import cartonMobile from '../assets/terminal-callao-small.webp'
 import LandingDemo from './LandingDemo.jsx'
+import { landingSamples } from './landingSamples.js'
 import './landing.css'
 
-const boxId = 'CJ-0168'
 const CargoScene = lazy(() => import('./CargoScene.jsx'))
 const moments = [
   { id: 'identify', label: 'Identify', title: 'One box. One identity.', copy: 'Scan the label or look up the internal ID to open the same box record.', state: 'Box identified', icon: 'search' },
@@ -15,20 +13,21 @@ const moments = [
   { id: 'history', label: 'Trace', title: 'Follow the record.', copy: 'See the receipt in the web history with the original box ID, branch and time.', state: 'Event in history', icon: 'clock' },
 ]
 
-function Carton({ eager = false }) {
+function Carton({ sample }) {
   return (
     <picture className="carton-picture">
-      <source media="(max-width: 650px)" srcSet={cartonMobile} />
-      <img src={carton} width="1536" height="1024" loading={eager ? 'eager' : 'lazy'}
-        fetchPriority={eager ? 'high' : 'auto'} alt="Kraft carton on a warehouse conveyor with a LogisTech label for CJ-0168" />
+      <source media="(max-width: 650px)" srcSet={sample.smallImage} />
+      <img src={sample.image} width="1536" height="1024" loading="lazy"
+        alt={`LogisTech carton on a conveyor with shipping ID ${sample.id}`} />
     </picture>
   )
 }
 
-function TraceStory() {
+function TraceStory({ branch }) {
   const story = useRef(null)
   const [active, setActive] = useState(0)
   const [modelEnabled, setModelEnabled] = useState(false)
+  const sample = landingSamples[branch]
   useEffect(() => {
     const section = story.current
     let motion
@@ -72,8 +71,8 @@ function TraceStory() {
       } catch {
         // All three chapters and the static photograph remain available.
       }
-    }, { rootMargin: '320px' })
-    observer.observe(section)
+    }, { rootMargin: '128px' })
+    observer.observe(section.querySelector('.trace-figure-media'))
     return () => {
       cancelled = true
       observer.disconnect()
@@ -90,16 +89,18 @@ function TraceStory() {
       <div className="trace-wrap trace-story-grid">
         <figure className="trace-figure">
           <div className="trace-figure-media">
-            <Carton />
+            <Carton sample={sample} />
             <span className="trace-sweep" aria-hidden="true" />
-            {modelEnabled && <Suspense fallback={null}><CargoScene stage={active} /></Suspense>}
+            {modelEnabled && <Suspense fallback={null}>
+              <CargoScene key={branch} stage={active} boxId={sample.id} branch={branch} />
+            </Suspense>}
           </div>
           <div className="trace-model-controls" role="group" aria-label="Follow the box">
             {moments.map((moment, index) => <button type="button" key={moment.id}
               aria-pressed={active === index} onClick={() => setActive(index)}>{moment.label}</button>)}
           </div>
           <figcaption className="trace-stage" aria-hidden="true">
-            <span className="trace-id">{boxId}</span><span>{moments[active].state}</span>
+            <span className="trace-id">{sample.id}</span><span>{moments[active].state}</span>
             <Icon name={moments[active].icon} />
           </figcaption>
         </figure>
@@ -109,7 +110,7 @@ function TraceStory() {
               <p className="trace-kicker"><span>0{index + 1}</span> {moment.label}</p>
               <h3>{moment.title}</h3>
               <p>{moment.copy}</p>
-              <span className="trace-id"><Icon name={moment.icon} /> {boxId} <span>·</span> {moment.state}</span>
+              <span className="trace-id"><Icon name={moment.icon} /> {sample.id} <span>·</span> {moment.state}</span>
             </article>
           ))}
         </div>
@@ -119,6 +120,7 @@ function TraceStory() {
 }
 
 export default function Landing() {
+  const [branch, setBranch] = useState('Callao')
   return (
     <div className="trace-launch">
       <a className="skip-link" href="#contenido">Skip to content</a>
@@ -147,7 +149,7 @@ export default function Landing() {
                 </a>
               </div>
             </div>
-            <LandingDemo />
+            <LandingDemo branch={branch} onBranchChange={setBranch} />
           </div>
         </section>
         <nav className="trace-waypoints" aria-label="Traceability steps">
@@ -157,7 +159,7 @@ export default function Landing() {
             </a>)}
           </div>
         </nav>
-        <TraceStory />
+        <TraceStory branch={branch} />
       </main>
       <footer className="trace-footer">
         <div className="trace-wrap"><Link to="/" aria-label="LogisTech home"><Logo compact /></Link>

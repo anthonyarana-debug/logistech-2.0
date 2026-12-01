@@ -1,17 +1,8 @@
 import { gsap } from 'gsap'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from '../components/ui.jsx'
-import callao from '../assets/terminal-callao.webp'
-import callaoSmall from '../assets/terminal-callao-small.webp'
-import ate from '../assets/terminal-ate.webp'
-import ateSmall from '../assets/terminal-ate-small.webp'
-import callaoQr from '../assets/demo-qr-callao.png'
-import ateQr from '../assets/demo-qr-ate.png'
+import { landingSamples } from './landingSamples.js'
 
-const samples = {
-  Callao: { id: 'CJ-0168', image: callao, smallImage: callaoSmall, qr: callaoQr, products: ['Temperature sensors', 'Packing tape'] },
-  Ate: { id: 'CJ-0247', image: ate, smallImage: ateSmall, qr: ateQr, products: ['Sealed canned goods'] },
-}
 const reducedMotion = () => globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function LabelInspector({ branch, sample }) {
@@ -59,14 +50,13 @@ function LabelInspector({ branch, sample }) {
   </>
 }
 
-export default function LandingDemo() {
-  const [branch, setBranch] = useState('Callao')
+export default function LandingDemo({ branch, onBranchChange }) {
   const [lookup, setLookup] = useState('')
   const [error, setError] = useState(null)
   const [scanning, setScanning] = useState(false)
   const [records, setRecords] = useState({})
   const scene = useRef(null), timeline = useRef(null), event = useRef(null), totals = useRef(null)
-  const sample = samples[branch]
+  const sample = landingSamples[branch]
   const record = records[branch]
   const receipt = record?.receivedAt
 
@@ -114,7 +104,7 @@ export default function LandingDemo() {
     if (next === branch) return
     setLookup('')
     setError(null)
-    setBranch(next)
+    onBranchChange(next)
   }
 
   function confirm() {
@@ -134,7 +124,7 @@ export default function LandingDemo() {
         <fieldset disabled={scanning}>
           <legend>Choose a receiving branch</legend>
           <div className="launch-branches">
-            {Object.keys(samples).map(name => <label key={name}>
+            {Object.keys(landingSamples).map(name => <label key={name}>
               <input type="radio" name="branch" checked={name === branch} onChange={() => changeBranch(name)} />
               <span>{name}</span>
             </label>)}

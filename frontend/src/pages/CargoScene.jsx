@@ -8,7 +8,7 @@ const poses = [
   { x: 0.04, y: 0.94, turn: -0.26, scan: 0, received: 1 },
 ]
 
-function cargoTexture(label) {
+function cargoTexture(boxId, branch) {
   const canvas = document.createElement('canvas')
   canvas.width = 512
   canvas.height = 512
@@ -23,24 +23,24 @@ function cargoTexture(label) {
   ctx.fillRect(235, 0, 45, 512)
   ctx.fillStyle = '#a3743c'
   ctx.fillRect(238, 0, 4, 512)
-  if (label) {
+  if (boxId) {
     ctx.fillStyle = '#f3ecd5'
     ctx.fillRect(133, 143, 254, 222)
     ctx.fillStyle = '#14221a'
     ctx.font = '600 28px sans-serif'
     ctx.fillText('LOGISTECH', 151, 188)
     ctx.font = '700 54px monospace'
-    ctx.fillText('CJ-0168', 149, 249)
+    ctx.fillText(boxId, 149, 249)
     for (let x = 153; x < 363; x += 5) ctx.fillRect(x, 277, x % 3 + 1, 41)
     ctx.font = '600 17px monospace'
-    ctx.fillText('CALLAO', 151, 344)
+    ctx.fillText(branch.toUpperCase(), 151, 344)
   }
   const texture = new THREE.CanvasTexture(canvas)
   texture.colorSpace = THREE.SRGBColorSpace
   return texture
 }
 
-export default function CargoScene({ stage }) {
+export default function CargoScene({ stage, boxId, branch }) {
   const surface = useRef(null)
   const resources = useRef(null)
   const [ready, setReady] = useState(false)
@@ -89,8 +89,8 @@ export default function CargoScene({ stage }) {
       scene.add(rail)
     }
 
-    const plain = cargoTexture(false)
-    const label = cargoTexture(true)
+    const plain = cargoTexture()
+    const label = cargoTexture(boxId, branch)
     const cardboard = new THREE.MeshStandardMaterial({ map: plain, roughness: 0.91 })
     const labeled = new THREE.MeshStandardMaterial({ map: label, roughness: 0.93 })
     const cargo = new THREE.Mesh(new THREE.BoxGeometry(2.25, 1.72, 1.38),
@@ -152,7 +152,7 @@ export default function CargoScene({ stage }) {
       for (const texture of [plain, label]) texture.dispose()
       renderer.dispose()
     }
-  }, [])
+  }, [boxId, branch])
 
   useEffect(() => {
     const scene = resources.current

@@ -19,7 +19,10 @@ test('desktop demo records a receipt without sending writes to the API', async (
   await page.locator('.launch-branches').getByText('Ate', { exact: true }).click()
   await expect(page.getByRole('radio', { name: 'Ate' })).toBeChecked()
   await expect(page.getByText('Sealed canned goods', { exact: true })).toBeVisible()
-  await expect(page.getByRole('img', { name: /CJ-0247/ })).toBeVisible()
+  await expect(page.locator('.launch-scene').getByRole('img', { name: /CJ-0247/ })).toBeVisible()
+  await expect(page.locator('#workflow .trace-chapter')).toHaveText(
+    Array(3).fill(/CJ-0247/),
+  )
   const inspect = page.getByRole('button', { name: 'Inspect shipping label' })
   await inspect.click()
   const label = page.getByRole('dialog', { name: 'Shipping label' })

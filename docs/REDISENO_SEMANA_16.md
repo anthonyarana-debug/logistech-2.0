@@ -37,7 +37,7 @@ Se tomó como referencia la jerarquía editorial de [EPIC](https://www.epic.net/
 
 Claude revisó cinco capturas y señaló el rótulo superpuesto al ID de Ate, la escasa visibilidad de la etiqueta de demo y la confirmación móvil fuera de pantalla. También señaló que el inspector necesitaba centrado y QR. La revisión aplicó esos cambios y ajustó las señales de navegación.
 
-**How it works** lleva a un recorrido con una caja tridimensional sobre un transportador, desarrollada en Three.js. El modelo gira, pasa por el escáner y se desplaza entre las tres estaciones. La sección admite tanto desplazamiento natural como botones **Identify**, **Receive** y **Trace**. La escena se importa de forma diferida en escritorio cuando se acerca a la vista. En móvil, con movimiento reducido o si WebGL no está disponible, el mismo recorrido usa la fotografía y los estados de texto.
+**How it works** lleva a un recorrido con una caja tridimensional sobre un transportador, desarrollada en Three.js. El modelo gira, pasa por el escáner y se desplaza entre las tres estaciones con el mismo ID de la sucursal elegida en el Home. La sección admite tanto desplazamiento natural como botones **Identify**, **Receive** y **Trace**. La escena se importa de forma diferida en escritorio cuando se acerca a la vista. En móvil, con movimiento reducido o si WebGL no está disponible, el mismo recorrido usa la fotografía y los estados de texto.
 
 | Archivo | Escena generada |
 |---|---|
