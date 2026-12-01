@@ -34,6 +34,7 @@ test('superadmin creates an enterprise and assigns a real administrative account
   expect(created.status()).toBe(201)
   expect((await created.json()).role).toBe('COMPANY_ADMIN')
   await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.getByRole('searchbox').fill(email)
   await page.getByRole('button', { name: `Edit ${email}`, exact: true }).click()
   await expect(page.getByRole('dialog').getByLabel('Password', { exact: true })).toHaveCount(0)
   await page.getByLabel('Account status', { exact: true }).selectOption('false')

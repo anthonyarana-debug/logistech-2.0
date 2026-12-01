@@ -28,3 +28,24 @@ ImageGen produjo dos fotografías de producto para la demo. Se codificaron como 
 **Prompt Ate.** Original realistic industrial editorial photography for a dark petroleum green logistics product interactive hero. Landscape 3:2. Close three-quarter centered product photo of exactly one low, wide, sealed natural kraft corrugated shipping carton on a dark warehouse conveyor. Dark desaturated petroleum-teal background with warehouse shelving receding in shadow, warm key light from top left and cool green rim light. The carton fills center-right 75% height. Off-white printed adhesive logistics label on the front middle-right face clearly says LOGISTECH and CJ-0247, with a graphic QR pattern and a black barcode nearby. Additional small tape marking SEALED GOODS on the top edge. Deep greens and brown kraft, tactile cardboard fibers. No people, no graphics outside the physical label, no watermarks, no brand or text other than specified.
 
 [Nota técnica y resultados](INFORME_REDISENO_SEMANA_16.md)
+
+## Segunda revisión del Home
+
+La vista previa conserva el login en `/login`. **Try the demo** lleva al selector de sucursal y pone el foco en la opción activa. **How it works** lleva al recorrido en la misma página. **Inspect shipping label** abre un diálogo centrado con un QR de muestra que codifica el ID visible. Los botones de giro y cierre funcionan con teclado. Al confirmar se muestra el ID recibido junto al botón, y **See it in history** abre el evento de la demo. Ambos sitios de la simulación, Callao y Ate, usan datos ficticios locales al navegador.
+
+Se tomó como referencia la jerarquía editorial de [EPIC](https://www.epic.net/en/) y el movimiento que responde a controles de [Rive](https://rive.app/), a partir de la [selección de Koncepto](https://koncep.to/blog/7-sitios-web-interactivos-de-animacion). Se mantuvieron los controles de desplazamiento nativos, considerando el análisis de sincronización del [foro de GSAP](https://gsap.com/community/forums/topic/25034-scrolltrigger-pinning-in-different-scroller-than-body/). La implementación usa GSAP para el escaneo, el sello y la entrada del evento, y transformaciones CSS para orientar la etiqueta.
+
+Claude revisó cinco capturas y señaló el rótulo superpuesto al ID de Ate, la escasa visibilidad de la etiqueta de demo y la confirmación móvil fuera de pantalla. También señaló que el inspector necesitaba centrado y QR. La revisión aplicó esos cambios y ajustó las señales de navegación.
+
+**How it works** lleva a un recorrido con una caja tridimensional sobre un transportador, desarrollada en Three.js. El modelo gira, pasa por el escáner y se desplaza entre las tres estaciones. La sección admite tanto desplazamiento natural como botones **Identify**, **Receive** y **Trace**. La escena se importa de forma diferida en escritorio cuando se acerca a la vista. En móvil, con movimiento reducido o si WebGL no está disponible, el mismo recorrido usa la fotografía y los estados de texto.
+
+| Archivo | Escena generada |
+|---|---|
+| `terminal-callao.webp` y `terminal-callao-small.webp` | Caja CJ-0168 en un muelle, con sensores y cinta de embalaje |
+| `terminal-ate.webp` y `terminal-ate-small.webp` | Caja CJ-0247 en un almacén, con conservas selladas |
+
+**Prompt común.** Original high-end cinematic still for LogisTech website high contrast night industrial logistics, near-black green petroleum black, realistic tactile corrugated kraft boxes, restrained lime #C5F278 lighting, 16:9 edge to edge, dark quiet negative spaces leftmost and rightmost 22 percent for future interface overlays, visually striking editorial photography not graphic or UI, no watermarks no external logos. Center subject visible in central 52 percent, strong dimensionality. No floating interface. A large legible white shipping label reads LOGISTECH on first line and
+
+**Callao.** CJ-0168 on second line. Callao port outbound dock, crate centered on angled metal conveyor viewed from low three-quarter perspective, dark ocean freight dock in background, one open box reveals black industrial temperature sensors and clean amber packing tape rolls, narrow diagonal lime scan light hits the shipping label, sparks of wet reflected light across the metal, dark atmospheric depth and confident photographic art direction.
+
+**Ate.** CJ-0247 on second line. Ate indoor distribution warehouse. Main central corrugated case carries orderly silver sealed food cans with dark green blank bands, a second smaller closed carton sits behind it, warm tungsten practical lights from racks contrast with a narrow lime-green accent. Photograph from slightly above, geometric industrial perspective, textured metal, optical depth, intentional overall composition, highly dimensional centered products.

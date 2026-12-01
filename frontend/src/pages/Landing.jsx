@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { Link } from 'react-router-dom'
 import { Icon, Logo } from '../components/ui.jsx'
-import carton from '../assets/trace-carton.webp'
-import cartonMobile from '../assets/trace-carton-mobile.webp'
+import carton from '../assets/terminal-callao.webp'
+import cartonMobile from '../assets/terminal-callao-small.webp'
 import LandingDemo from './LandingDemo.jsx'
 import './landing.css'
 
 const boxId = 'CJ-0168'
+const CargoScene = lazy(() => import('./CargoScene.jsx'))
 const moments = [
   { id: 'identify', label: 'Identify', title: 'One box. One identity.', copy: 'Scan the label or look up the internal ID to open the same box record.', state: 'Box identified', icon: 'search' },
   { id: 'receive', label: 'Receive', title: 'Confirm the handoff.', copy: 'Verify the destination branch and record the receipt when the box arrives.', state: 'Receipt confirmed', icon: 'box' },
@@ -27,6 +28,7 @@ function Carton({ eager = false }) {
 function TraceStory() {
   const story = useRef(null)
   const [active, setActive] = useState(0)
+  const [modelEnabled, setModelEnabled] = useState(false)
   useEffect(() => {
     const section = story.current
     let motion
@@ -41,6 +43,7 @@ function TraceStory() {
         gsap.registerPlugin(ScrollTrigger)
         motion = gsap.matchMedia()
         motion.add('(min-width: 851px) and (prefers-reduced-motion: no-preference)', () => {
+          setModelEnabled(true)
           const image = section.querySelector('.carton-picture img')
           const sweep = section.querySelector('.trace-sweep')
           const chapters = section.querySelectorAll('.trace-chapter')
@@ -60,7 +63,10 @@ function TraceStory() {
           return () => {
             gsap.killTweensOf([image, sweep])
             gsap.set([image, sweep], { clearProps: 'all' })
-            if (!cancelled) setActive(0)
+            if (!cancelled) {
+              setModelEnabled(false)
+              setActive(0)
+            }
           }
         })
       } catch {
@@ -86,6 +92,11 @@ function TraceStory() {
           <div className="trace-figure-media">
             <Carton />
             <span className="trace-sweep" aria-hidden="true" />
+            {modelEnabled && <Suspense fallback={null}><CargoScene stage={active} /></Suspense>}
+          </div>
+          <div className="trace-model-controls" role="group" aria-label="Follow the box">
+            {moments.map((moment, index) => <button type="button" key={moment.id}
+              aria-pressed={active === index} onClick={() => setActive(index)}>{moment.label}</button>)}
           </div>
           <figcaption className="trace-stage" aria-hidden="true">
             <span className="trace-id">{boxId}</span><span>{moments[active].state}</span>
@@ -116,7 +127,7 @@ export default function Landing() {
           <Link to="/" aria-label="LogisTech home"><Logo /></Link>
           <nav aria-label="Main navigation">
             <a className="trace-top-link" href="#workflow">How it works</a>
-            <Link className="trace-sign-in" to="/login">Sign in <span aria-hidden="true">↗</span></Link>
+            <Link className="trace-sign-in" to="/login">Sign in <span aria-hidden="true">→</span></Link>
           </nav>
         </div>
       </header>
@@ -129,8 +140,11 @@ export default function Landing() {
                 <h1 id="launch-title">Every box <span>leaves a trace.</span></h1>
               </div>
               <div className="trace-hero-aside">
-                <p>Scan a box, confirm its arrival and see the same handoff in your operations history.</p>
-                <a href="#demo">Try the demo <span aria-hidden="true">↘</span></a>
+                <p>Warehouse software to identify boxes, record arrivals and trace every handoff.</p>
+                <a href="#demo" onClick={() => globalThis.requestAnimationFrame(() =>
+                  document.querySelector('#demo input[name="branch"]:checked')?.focus({ preventScroll: true }))}>
+                  Try the demo <span aria-hidden="true">↓</span>
+                </a>
               </div>
             </div>
             <LandingDemo />

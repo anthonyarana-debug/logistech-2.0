@@ -7,7 +7,7 @@ test('English remains the default with Spanish browser preferences', async ({ br
     await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page).toHaveTitle('LogisTech 2.0 · Logistics with a clear identity')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Every box.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Every box leaves a trace.')
     await page.goto('/login')
     await expect(page.getByLabel('Email address')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Show password' })).toBeVisible()

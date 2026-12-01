@@ -4,10 +4,11 @@ import { randomUUID } from 'node:crypto'
 
 test('landing, responsive, teclado, movimiento reducido y rutas públicas', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText("Every box.")
-  await page.getByRole('link', { name: "Product", exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Every box leaves a trace.')
+  await page.getByRole('link', { name: 'How it works', exact: true }).click()
+  await expect(page).toHaveURL(/#workflow$/)
   await expect
-    .poll(() => page.locator('#producto').evaluate((el) => el.getBoundingClientRect().top))
+    .poll(() => page.locator('#workflow').evaluate((el) => el.getBoundingClientRect().top))
     .toBeLessThan(30)
   await page.goto('/')
   for (const width of [320, 390, 768, 1440]) {
