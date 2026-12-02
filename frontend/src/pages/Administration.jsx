@@ -17,7 +17,7 @@ function RecordForm({ kind, record, onClose, onSaved }) {
   const tenant = useTenant()
   const users = kind === 'users', products = kind === 'products', companies = kind === 'companies'
   const [company, setCompany] = useState(record?.company || tenant.selected || '')
-  const [role, setRole] = useState(record?.role || 'OPERATOR')
+  const [role, setRole] = useState(record?.role || '')
   const [branch, setBranch] = useState(record?.branch || '')
   const [category, setCategory] = useState(record?.category || '')
   const [busy, setBusy] = useState(false), [error, setError] = useState(null)
