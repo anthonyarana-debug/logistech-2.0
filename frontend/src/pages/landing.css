@@ -189,7 +189,7 @@
   .trace-hero { padding: 27px 0 20px; }
   .trace-hero-intro { display: block; margin-bottom: 18px; }
   .trace-hero h1 { font-size: clamp(3.5rem, 13.2vw, 6rem); }
-  .trace-hero h1 span { display: block; }
+  .trace-hero h1 span { display: block; white-space: normal; }
   .trace-hero-aside { margin-top: 12px; max-width: 28rem; padding: 0; }
   .trace-hero-aside p { margin: 0 0 4px; font-size: .87rem; }
   .trace-hero-aside a { font-size: .81rem; }

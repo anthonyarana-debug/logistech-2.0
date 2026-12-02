@@ -86,3 +86,12 @@ test('mobile and reduced motion support keyboard lookup, error recovery and rece
   await page.getByRole('link', { name: 'Sign in' }).click()
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible()
 })
+
+test('the home fits a narrow phone while webfonts are unavailable', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.route(/\.(woff2?|ttf)(\?|$)/, route => route.abort())
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Every box leaves a trace.' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
